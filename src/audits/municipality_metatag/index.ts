@@ -136,6 +136,10 @@ class MetatagAudit extends Audit {
         this.score = 0;
       }
       this.wrongItems.push(item);
+
+      return {
+        score: this.score,
+      };
     }
 
     item.valid_json = "Sì";

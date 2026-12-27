@@ -27,6 +27,20 @@ describe("municipality_metatag", () => {
     await testAudit(page, audit, path.join(__dirname, "fail.html"), 0);
   }, 30000);
 
+  test("fail:invalid json", async () => {
+    await testAudit(
+      page,
+      audit,
+      path.join(__dirname, "fail_invalid_json.html"),
+      0,
+    );
+
+    const wrongPages = (audit as MetatagAudit).globalResults.wrongPages.pages;
+    expect(wrongPages).toHaveLength(1);
+    expect(wrongPages[0].valid_json).toEqual("No");
+    expect(wrongPages[0].missing_keys).toEqual("");
+  }, 30000);
+
   test("fail:0.5", async () => {
     await testAudit(page, audit, path.join(__dirname, "fail_05.html"), 0.5);
   }, 30000);
