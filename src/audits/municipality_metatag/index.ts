@@ -154,7 +154,7 @@ class MetatagAudit extends Audit {
       );
       item.missing_keys = missingJSONVoices.join(", ");
 
-      if (missingVoicesAmountPercentage >= 50) {
+      if (missingVoicesAmountPercentage > 50) {
         if (this.score > 0) {
           this.score = 0;
         }
