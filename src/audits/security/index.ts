@@ -223,7 +223,7 @@ async function getProtocol(url: string): Promise<string> {
     return "";
   }
 
-  return urlElements[0];
+  return urlElements[0].toLowerCase();
 }
 
 async function checkCertificateValidation(

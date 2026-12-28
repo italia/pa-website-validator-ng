@@ -23,6 +23,17 @@ describe("municipality_security", () => {
     await testAudit(page, audit, "https://comuni.designers.italia.it/", 1);
   }, 30000);
 
+  test("pass with the URL typed in uppercase", async () => {
+    const url = "HTTPS://COMUNI.DESIGNERS.ITALIA.IT/";
+
+    await page?.goto(url);
+    await audit?.auditPage(page as Page, url, "homepage");
+    const result: Record<string, unknown> | undefined =
+      await audit?.returnGlobal();
+
+    expect(result?.score).toEqual(1);
+  }, 30000);
+
   test("fail", async () => {
     await testAudit(page, audit, path.join(__dirname, "fail.html"), 0);
   }, 30000);
