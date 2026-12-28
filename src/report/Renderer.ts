@@ -8,6 +8,7 @@ import PageManager from "../PageManager.js";
 import { municipalityWeights, schoolWeights } from "../config/weights.js";
 import { collectAudits } from "../AuditManager.js";
 import { fileURLToPath } from "url";
+import { buildJsonReport } from "./jsonReport.js";
 
 export interface ConfigExportInterface {
   title: string;
@@ -23,7 +24,8 @@ const render = async () => {
   const saveFile = process.env.saveFile;
   const view = process.env.view;
   const reportName = process.env.reportName;
-  const date = formatDate(new Date());
+  const now = new Date();
+  const date = formatDate(now);
 
   let successAudits = [];
   let failedAudits = [];
@@ -203,12 +205,16 @@ const render = async () => {
     },
   );
 
+  const jsonReport = JSON.stringify(
+    buildJsonReport(reportJSON, website as string, VERSION, now),
+  );
+
   if (saveFile == "false") {
     return {
       status: true,
       data: {
         htmlReport: reportHtml,
-        jsonReport: JSON.stringify(reportJSON),
+        jsonReport,
       },
     };
   }
@@ -228,7 +234,7 @@ const render = async () => {
   });
 
   writeFileSync(htmlPath, reportHtml);
-  writeFileSync(jsonPath, JSON.stringify(reportJSON));
+  writeFileSync(jsonPath, jsonReport);
 
   if (view && view === "true") {
     await open(htmlPath);
