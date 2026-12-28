@@ -49,6 +49,8 @@ che indicano rispettivamente:
 - Gathering => raccolta informazioni pagina
 - Audit => controlli sulla pagina per superare i criteri ad essa connessi
 
+Il report viene salvato anche in formato JSON: prima dei risultati degli audit (`audits`) contiene la versione del validatore (`validatorVersion`), l'indirizzo del sito analizzato (`requestedUrl`) e la data e ora di generazione del report (`fetchTime`, in formato ISO 8601).
+
 ## Tecnologie
 
 PA Website Validator utilizza le seguenti tecnologie
